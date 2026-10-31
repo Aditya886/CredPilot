@@ -24,7 +24,7 @@ interface HomeScreenProps {
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenModal, onNavigate }) => {
   return (
-    <main className="relative pt-32 sm:pt-40 pb-16 px-4 sm:px-6 max-w-6xl mx-auto z-10">
+    <main className="relative pt-32 sm:pt-40 pb-16 px-4 sm:px-8 lg:px-12 w-full max-w-[1600px] mx-auto z-10">
       {/* Hero Section */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center mb-24">
         <div className="lg:col-span-6 space-y-6 text-center lg:text-left reveal-on-scroll">
@@ -40,10 +40,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenModal, onNavigate 
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#121316] leading-[1.08]">
-            Master Your Wealth.{' '}
-            <span className="underline decoration-[#CCFF00] decoration-wavy decoration-2">
-              Simplify Your Lending.
-            </span>
+            Master Your Wealth. Simplify Your Lending.
           </h1>
 
           <p className="text-neutral-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
@@ -73,7 +70,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenModal, onNavigate 
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-black" />
-              <span>On-Device Biometric Vault</span>
+              <span>On-Device Private Vault</span>
             </div>
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-black" />
@@ -138,7 +135,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenModal, onNavigate 
 
       {/* Social Proof */}
       <section className="py-20 border-y border-neutral-200 relative z-10 reveal-on-scroll">
-        <div className="max-w-6xl mx-auto px-4">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center mb-16">
             <div className="p-5 rounded-3xl bg-white border border-neutral-200 shadow-sm">
               <div className="text-3xl sm:text-4xl font-black text-[#121316] font-mono">₹18.4 Cr+</div>

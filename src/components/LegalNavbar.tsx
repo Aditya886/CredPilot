@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, FileText, Printer, Shield, UserX } from 'lucide-react';
 import { AppRoute } from '../types';
+import { CredPilotLogo } from './CredPilotLogo';
 
 interface LegalNavbarProps {
   currentRoute: AppRoute;
@@ -30,8 +31,8 @@ export const LegalNavbar: React.FC<LegalNavbarProps> = ({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#121316] text-white border-b border-neutral-800 shadow-xl py-3 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#121316] text-white border-b border-neutral-800 shadow-xl py-3 px-4 sm:px-8 lg:px-12">
+      <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between gap-4">
         {/* Left: Back to Home + Logo */}
         <div className="flex items-center gap-3 sm:gap-4">
           <button
@@ -47,9 +48,7 @@ export const LegalNavbar: React.FC<LegalNavbarProps> = ({
             onClick={() => onNavigate('home')}
             className="flex items-center gap-2.5 cursor-pointer group"
           >
-            <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] font-black text-sm shadow-sm group-hover:scale-105 transition-transform border border-white/10">
-              CP
-            </div>
+            <CredPilotLogo className="w-8 h-8 rounded-xl shadow-sm group-hover:scale-105 transition-transform border border-white/10" />
             <div className="hidden md:block">
               <div className="text-sm font-black tracking-tight text-white font-sans leading-none">
                 CredPilot<span className="text-[#CCFF00]">.</span>

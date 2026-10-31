@@ -54,7 +54,7 @@ export const LendingDashboardDeepDive: React.FC = () => {
 
   return (
     <section id="lending" className="py-20 sm:py-28 relative z-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="max-w-2xl mb-14 reveal-on-scroll">
           <span className="text-xs font-bold uppercase tracking-widest text-[#121316] bg-[#CCFF00] px-3.5 py-1.5 rounded-full shadow-sm">
             Lending, mathematically perfected

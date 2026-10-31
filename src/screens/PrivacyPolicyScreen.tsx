@@ -39,7 +39,7 @@ export const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ onNavi
   const sections = [
     { id: 'philosophy', title: '1. Sovereign Privacy Philosophy' },
     { id: 'collection', title: '2. Information We Collect (and What We Don\'t)' },
-    { id: 'permissions', title: '3. Device Permissions & Biometrics' },
+    { id: 'permissions', title: '3. Device Permissions & Security' },
     { id: 'usage', title: '4. How Your Information Is Handled' },
     { id: 'storage', title: '5. Local Storage & Zero-Knowledge Encryption' },
     { id: 'third-parties', title: '6. Third-Party Services & UPI Links' },
@@ -61,7 +61,7 @@ export const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ onNavi
       />
 
       {/* Screen Body */}
-      <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+      <main className="flex-1 pt-24 pb-16 px-4 sm:px-8 lg:px-12 max-w-[1600px] mx-auto w-full">
         {/* Breadcrumb Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pt-2">
           <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
@@ -149,12 +149,12 @@ export const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ onNavi
 
           <div className="p-5 rounded-3xl bg-white border border-neutral-200 shadow-sm flex flex-col justify-between">
             <div className="w-10 h-10 rounded-2xl bg-[#CCFF00] flex items-center justify-center text-black mb-3">
-              <Fingerprint className="w-5 h-5" />
+              <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-black text-[#121316]">Biometric Enclave</h4>
+              <h4 className="text-sm font-black text-[#121316]">Encrypted Vault</h4>
               <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-                FaceID and fingerprints never leave your device hardware.
+                Your financial ledgers remain encrypted on your device hardware.
               </p>
             </div>
           </div>
@@ -272,7 +272,7 @@ export const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ onNavi
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#CCFF00] border border-black" />
                 <h2 className="text-2xl font-black text-[#121316] tracking-tight">
-                  3. Device Permissions & Biometrics
+                  3. Device Permissions & Security
                 </h2>
               </div>
               <p>
@@ -280,9 +280,9 @@ export const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ onNavi
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div className="p-4 rounded-2xl bg-white border border-neutral-200">
-                  <div className="font-bold text-xs text-[#121316] mb-1">Biometric Authentication</div>
+                  <div className="font-bold text-xs text-[#121316] mb-1">Passcode & Hardware Security</div>
                   <p className="text-xs text-neutral-600">
-                    Used solely to unlock your local CredPilot vault via FaceID, TouchID, or Android BiometricPrompt. Biometric verification is handled entirely by your operating system's hardware-isolated Secure Enclave. CredPilot never has access to raw biometric imagery or templates.
+                    Used solely to secure and unlock your local CredPilot vault on your device. CredPilot never collects, stores, or transmits your personal passcodes.
                   </p>
                 </div>
 

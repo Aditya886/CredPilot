@@ -254,6 +254,27 @@
       );
     };
 
+    const CredPilotLogo = ({ className = 'w-8 h-8 rounded-xl', size }) => (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 1024 1024"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={`overflow-hidden shrink-0 ${className}`}
+      >
+        <rect width="1024" height="1024" rx="220" fill="black" />
+        <path
+          d="M536 120C605.487 120 672.127 147.603 721.262 196.738C770.396 245.873 798 312.513 798 382C798 451.487 770.396 518.127 721.262 567.262C672.127 616.396 605.487 644 536 644V520C572.6 520 607.701 505.461 633.581 479.581C659.461 453.701 674 418.6 674 382C674 345.4 659.461 310.299 633.581 284.419C607.701 258.539 572.6 244 536 244V120Z"
+          fill="#CDFA27"
+        />
+        <path
+          d="M536 244C452.722 244 372.855 277.082 313.968 335.968C255.082 394.855 222 474.722 222 558C222 641.278 255.082 721.145 313.968 780.032C372.855 838.918 452.722 872 536 872V748C485.609 748 437.282 727.982 401.65 692.35C366.018 656.718 346 608.391 346 558C346 507.609 366.018 459.282 401.65 423.65C437.282 388.018 485.609 368 536 368V244Z"
+          fill="#CDFA27"
+        />
+      </svg>
+    );
+
     const InteractiveAppShowcase = () => {
       const [activeScreen, setActiveScreen] = useState('debts');
       const [activeAction, setActiveAction] = useState('scan');
@@ -584,7 +605,7 @@
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
 
             {/* Card 1: Lending CRM (Sage asymmetric cutout with audio/wave bars) */}
             <div className="lg:col-span-7 bg-[#B8C4B4] text-[#121316] rounded-tl-[48px] rounded-tr-[28px] rounded-br-[48px] rounded-bl-[28px] p-7 sm:p-9 shadow-xl relative overflow-hidden flex flex-col justify-between border border-[#A4B3A0] transition-all hover:shadow-2xl hover:scale-[1.01] reveal-on-scroll">
@@ -749,14 +770,14 @@
                   Zero-Knowledge Vault
                 </h3>
                 <p className="text-neutral-800 text-sm leading-relaxed max-w-lg font-medium mb-6">
-                  On-device encrypted local storage with FaceID / Biometric auto-lock. Your loans, contacts, and personal wealth statements never leave your hardware.
+                  On-device encrypted local storage with secure passcode protection. Your loans, contacts, and personal wealth statements never leave your hardware.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-3.5 rounded-2xl bg-[#121316] text-white flex items-center gap-2.5 shadow-sm">
-                  <Fingerprint className="w-4 h-4 text-[#CCFF00]" />
-                  <span className="text-xs font-semibold">FaceID Auto-Lock</span>
+                  <Lock className="w-4 h-4 text-[#CCFF00]" />
+                  <span className="text-xs font-semibold">Passcode Auto-Lock</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-[#121316] text-white flex items-center gap-2.5 shadow-sm">
                   <ShieldCheck className="w-4 h-4 text-[#CCFF00]" />
@@ -827,7 +848,7 @@
 
       return (
         <section id="lending" className="py-20 sm:py-28 relative z-10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
             <div className="max-w-2xl mb-14 reveal-on-scroll">
               <span className="text-xs font-bold uppercase tracking-widest text-[#121316] bg-[#CCFF00] px-3.5 py-1.5 rounded-full shadow-sm">
                 Lending, mathematically perfected
@@ -1066,7 +1087,7 @@
 
       return (
         <section id="download" className="py-20 sm:py-28 relative z-10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
             <div className="rounded-[40px] bg-[#121316] text-white p-8 sm:p-14 md:p-16 relative overflow-hidden shadow-2xl reveal-on-scroll">
               <div className="absolute top-0 right-0 w-96 h-96 bg-[#CCFF00]/15 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -1082,7 +1103,7 @@
                   </h2>
 
                   <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-xl">
-                    Track personal loans, split group bills with QR codes, and monitor daily liquidity wherever you go with our zero-knowledge biometric mobile app.
+                    Track personal loans, split group bills with QR codes, and monitor daily liquidity wherever you go with our zero-knowledge encrypted mobile app.
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
@@ -1146,9 +1167,7 @@
 
                 <div className="lg:col-span-5 flex justify-center">
                   <div className="bg-white text-[#121316] rounded-3xl p-6 sm:p-8 text-center shadow-2xl max-w-xs w-full border border-neutral-200">
-                    <div className="w-10 h-10 rounded-2xl bg-[#121316] text-[#CCFF00] font-black text-lg flex items-center justify-center mx-auto mb-3">
-                      CP
-                    </div>
+                    <CredPilotLogo className="w-12 h-12 rounded-2xl mx-auto mb-3 shadow-md" />
 
                     <div className="text-base font-black text-[#121316]">Scan with your phone</div>
                     <div className="text-xs text-neutral-500 mt-0.5 mb-4">Point your camera to download CredPilot immediately</div>
@@ -1157,9 +1176,7 @@
                       <div className="w-44 h-44 bg-white p-2 rounded-xl border border-neutral-300 flex flex-col items-center justify-center relative">
                         <QrCode className="w-36 h-36 text-[#121316]" />
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <div className="w-8 h-8 rounded-lg bg-[#CCFF00] border-2 border-black flex items-center justify-center font-black text-xs text-black shadow-sm">
-                            CP
-                          </div>
+                          <CredPilotLogo className="w-9 h-9 rounded-xl border-2 border-white shadow-md" />
                         </div>
                       </div>
                     </div>
@@ -1238,8 +1255,8 @@
       };
 
       return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-[#121316] text-white border-b border-neutral-800 shadow-xl py-3 px-4 sm:px-6">
-          <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+        <header className="fixed top-0 left-0 right-0 z-50 bg-[#121316] text-white border-b border-neutral-800 shadow-xl py-3 px-4 sm:px-8 lg:px-12">
+          <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between gap-4">
             {/* Left: Back to Home + Logo */}
             <div className="flex items-center gap-3 sm:gap-4">
               <button
@@ -1255,9 +1272,7 @@
                 onClick={() => onNavigate('home')}
                 className="flex items-center gap-2.5 cursor-pointer group"
               >
-                <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#CCFF00] font-black text-sm shadow-sm group-hover:scale-105 transition-transform border border-white/10">
-                  CP
-                </div>
+                <CredPilotLogo className="w-8 h-8 rounded-xl shadow-sm group-hover:scale-105 transition-transform border border-white/10" />
                 <div className="hidden md:block">
                   <div className="text-sm font-black tracking-tight text-white font-sans leading-none">
                     CredPilot<span className="text-[#CCFF00]">.</span>
@@ -1328,8 +1343,8 @@
 
     const LegalFooter = ({ onNavigate }) => {
       return (
-        <footer className="border-t border-neutral-300 bg-white py-12 px-4 sm:px-6 relative z-10 mt-16">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-neutral-600">
+        <footer className="border-t border-neutral-300 bg-white py-12 px-4 sm:px-8 lg:px-12 relative z-10 mt-16">
+          <div className="w-full max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-neutral-600">
             <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
               <button
                 onClick={() => onNavigate('home')}
@@ -1390,7 +1405,7 @@
       const sections = [
         { id: 'philosophy', title: '1. Sovereign Privacy Philosophy' },
         { id: 'collection', title: '2. Information We Collect (and What We Don\'t)' },
-        { id: 'permissions', title: '3. Device Permissions & Biometrics' },
+        { id: 'permissions', title: '3. Device Permissions & Security' },
         { id: 'usage', title: '4. How Your Information Is Handled' },
         { id: 'storage', title: '5. Local Storage & Zero-Knowledge Encryption' },
         { id: 'third-parties', title: '6. Third-Party Services & UPI Links' },
@@ -1409,7 +1424,7 @@
             badgeText="Sovereign Vault"
             badgeColor="brand"
           />
-          <main className="pt-24 pb-20 px-4 sm:px-6 max-w-6xl mx-auto flex-1 w-full">
+          <main className="pt-24 pb-20 px-4 sm:px-8 lg:px-12 w-full max-w-[1600px] mx-auto flex-1">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
                 <button
@@ -1488,12 +1503,12 @@
               </div>
               <div className="p-5 rounded-3xl bg-white border border-neutral-200 shadow-sm flex flex-col justify-between">
                 <div className="w-10 h-10 rounded-2xl bg-[#CCFF00] flex items-center justify-center text-black mb-3">
-                  <Fingerprint className="w-5 h-5" />
+                  <Lock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-[#121316]">Biometric Enclave</h4>
+                  <h4 className="text-sm font-black text-[#121316]">Encrypted Vault</h4>
                   <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-                    FaceID and fingerprints never leave your device hardware.
+                    Your financial ledgers remain encrypted on your device hardware.
                   </p>
                 </div>
               </div>
@@ -1602,15 +1617,15 @@
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#CCFF00] border border-black" />
                     <h2 className="text-2xl font-black text-[#121316] tracking-tight">
-                      3. Device Permissions & Biometrics
+                      3. Device Permissions & Security
                     </h2>
                   </div>
                   <p>When running our mobile application, we request only the permissions strictly required to perform the features you activate:</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <div className="p-4 rounded-2xl bg-white border border-neutral-200">
-                      <div className="font-bold text-xs text-[#121316] mb-1">Biometric Authentication</div>
+                      <div className="font-bold text-xs text-[#121316] mb-1">Passcode & Hardware Security</div>
                       <p className="text-xs text-neutral-600">
-                        Used solely to unlock your local CredPilot vault via FaceID or BiometricPrompt. Biometric verification is handled entirely by your operating system's hardware-isolated Secure Enclave.
+                        Used solely to secure and unlock your local CredPilot vault on your device. CredPilot never collects, stores, or transmits your personal passcodes.
                       </p>
                     </div>
                     <div className="p-4 rounded-2xl bg-white border border-neutral-200">
@@ -1699,7 +1714,7 @@
         { id: 'acceptance', title: '1. Acceptance of Terms & Eligibility' },
         { id: 'nature-of-service', title: '2. Nature of CredPilot (Not a Bank/NBFC)' },
         { id: 'p2p-disclaimer', title: '3. Peer Lending & Usury Laws Disclaimer' },
-        { id: 'account-security', title: '4. Passcodes, Enclaves & Biometrics' },
+        { id: 'account-security', title: '4. Passcodes & Device Security' },
         { id: 'acceptable-use', title: '5. Acceptable Use & Prohibited Conduct' },
         { id: 'calculations', title: '6. Mathematical Formulae & Amortization' },
         { id: 'limitation-liability', title: '7. Limitation of Liability' },
@@ -1715,7 +1730,7 @@
             badgeText="Legal Contract"
             badgeColor="amber"
           />
-          <main className="pt-24 pb-20 px-4 sm:px-6 max-w-6xl mx-auto flex-1 w-full">
+          <main className="pt-24 pb-20 px-4 sm:px-8 lg:px-12 w-full max-w-[1600px] mx-auto flex-1">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
                 <button
@@ -1932,7 +1947,7 @@
       };
 
       return (
-        <div className="pt-28 pb-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div className="pt-28 pb-20 px-4 sm:px-8 lg:px-12 w-full max-w-5xl mx-auto">
           <div className="flex items-center justify-between gap-4 mb-8">
             <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
               <button
@@ -2218,19 +2233,17 @@
 
           {/* Navigation Bar */}
           <header
-            className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 sm:px-6 ${scrolled || currentRoute !== 'home'
+            className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 sm:px-8 lg:px-12 ${scrolled || currentRoute !== 'home'
               ? 'bg-[#F4F5F7]/95 backdrop-blur-md border-b border-neutral-300/80 py-3 shadow-sm'
               : 'bg-transparent py-5'
               }`}
           >
-            <div className="max-w-6xl mx-auto flex items-center justify-between">
+            <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between">
               <div
                 onClick={() => navigateTo('home')}
                 className="flex items-center gap-2.5 cursor-pointer group"
               >
-                <div className="w-8 h-8 rounded-xl bg-[#121316] flex items-center justify-center text-[#CCFF00] font-black text-base shadow-sm group-hover:scale-105 transition-transform">
-                  CP
-                </div>
+                <CredPilotLogo className="w-8 h-8 rounded-xl shadow-sm group-hover:scale-105 transition-transform" />
                 <span className="text-xl font-black tracking-tight text-[#121316] font-sans">
                   CredPilot<span className="text-[#CCFF00] font-black">.</span>
                 </span>
@@ -2362,7 +2375,7 @@
           {/* Body Views */}
           <div className="flex-1">
             {currentRoute === 'home' && (
-              <main className="relative pt-32 sm:pt-40 pb-16 px-4 sm:px-6 max-w-6xl mx-auto z-10">
+              <main className="relative pt-32 sm:pt-40 pb-16 px-4 sm:px-8 lg:px-12 w-full max-w-[1600px] mx-auto z-10">
                 <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center mb-24">
                   <div className="lg:col-span-6 space-y-6 text-center lg:text-left reveal-on-scroll">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-neutral-300 shadow-sm">
@@ -2377,10 +2390,7 @@
                     </div>
 
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#121316] leading-[1.08]">
-                      Master Your Wealth.{' '}
-                      <span className="decoration-[#CCFF00] decoration-wavy decoration-2">
-                        Simplify Your Lending.
-                      </span>
+                      Master Your Wealth. Simplify Your Lending.
                     </h1>
 
                     <p className="text-neutral-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
@@ -2410,7 +2420,7 @@
                       </div>
                       <div className="flex items-center gap-2">
                         <ShieldCheck className="w-4 h-4 text-black" />
-                        <span>On-Device Biometric Vault</span>
+                        <span>On-Device Private Vault</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Sparkles className="w-4 h-4 text-black" />
@@ -2428,7 +2438,7 @@
                 <LendingDashboardDeepDive />
 
                 <section className="py-20 border-y border-neutral-200 relative z-10 reveal-on-scroll">
-                  <div className="max-w-6xl mx-auto px-4">
+                  <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center mb-16">
                       <div className="p-5 rounded-3xl bg-white border border-neutral-200 shadow-sm">
                         <div className="text-3xl sm:text-4xl font-black text-[#121316] font-mono">₹18.4 Cr+</div>
@@ -2503,16 +2513,14 @@
           </div>
 
           {/* Footer */}
-          <footer className="border-t border-neutral-200 bg-white pt-16 pb-12 px-4 sm:px-6 relative z-10">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+          <footer className="border-t border-neutral-200 bg-white pt-16 pb-12 px-4 sm:px-8 lg:px-12 relative z-10">
+            <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
               <div className="md:col-span-5 space-y-4">
                 <div
                   onClick={() => navigateTo('home')}
-                  className="flex items-center gap-2.5 cursor-pointer"
+                  className="flex items-center gap-2.5 cursor-pointer group"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-[#121316] flex items-center justify-center text-[#CCFF00] font-black text-sm">
-                    CP
-                  </div>
+                  <CredPilotLogo className="w-8 h-8 rounded-xl shadow-sm group-hover:scale-105 transition-transform" />
                   <span className="text-xl font-black tracking-tight text-[#121316] font-sans">
                     CredPilot<span className="text-[#CCFF00]">.</span>
                   </span>
@@ -2521,15 +2529,10 @@
                   The modern personal finance, peer-to-peer lending CRM, and multi-payer group expense splitting platform. Built for sovereign financial discipline.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-2">
-                  <a
-                    href="https://lovable.dev/projects/4331d2df-9606-4363-a1d7-0783b22046a9?utm_source=lovable-badge&utm_campaign=badge-wording-disabled"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F5F7] border border-neutral-300 text-xs font-semibold text-neutral-700 hover:border-black transition-all"
-                  >
-                    <span>Built with Lovable UI aesthetic</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-black" />
-                  </a>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Zero Knowledge Compliant</span>
+                  </div>
                 </div>
               </div>
 
@@ -2574,7 +2577,7 @@
               </div>
             </div>
 
-            <div className="max-w-6xl mx-auto pt-8 border-t border-neutral-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-neutral-500 gap-4">
+            <div className="w-full max-w-[1600px] mx-auto pt-8 border-t border-neutral-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-neutral-500 gap-4">
               <div>
                 © 2026 CredPilot Technologies Inc. All rights reserved.
               </div>

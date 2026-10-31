@@ -8,8 +8,8 @@ interface LegalFooterProps {
 
 export const LegalFooter: React.FC<LegalFooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="border-t border-neutral-300 bg-white py-12 px-4 sm:px-6 relative z-10 mt-16">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-neutral-600">
+    <footer className="border-t border-neutral-300 bg-white py-12 px-4 sm:px-8 lg:px-12 relative z-10 mt-16">
+      <div className="w-full max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-neutral-600">
         <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
           <button
             onClick={() => onNavigate('home')}

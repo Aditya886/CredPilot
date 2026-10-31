@@ -26,7 +26,7 @@ export const BentoGridFeatures: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Card 1: Lending CRM */}
         <div className="lg:col-span-7 bg-[#B8C4B4] text-[#121316] rounded-tl-[48px] rounded-tr-[28px] rounded-br-[48px] rounded-bl-[28px] p-7 sm:p-9 shadow-xl relative overflow-hidden flex flex-col justify-between border border-[#A4B3A0] transition-all hover:shadow-2xl hover:scale-[1.01] reveal-on-scroll">
           <div className="flex items-center justify-between mb-6">
@@ -191,14 +191,14 @@ export const BentoGridFeatures: React.FC = () => {
               Zero-Knowledge Vault
             </h3>
             <p className="text-neutral-800 text-sm leading-relaxed max-w-lg font-medium mb-6">
-              On-device encrypted local storage with FaceID / Biometric auto-lock. Your loans, contacts, and personal wealth statements never leave your hardware.
+              On-device encrypted local storage with secure passcode protection. Your loans, contacts, and personal wealth statements never leave your hardware.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-2xl bg-[#121316] text-white flex items-center gap-2.5 shadow-sm">
-              <Fingerprint className="w-4 h-4 text-[#CCFF00]" />
-              <span className="text-xs font-semibold">FaceID Auto-Lock</span>
+              <Lock className="w-4 h-4 text-[#CCFF00]" />
+              <span className="text-xs font-semibold">Passcode Auto-Lock</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-[#121316] text-white flex items-center gap-2.5 shadow-sm">
               <ShieldCheck className="w-4 h-4 text-[#CCFF00]" />

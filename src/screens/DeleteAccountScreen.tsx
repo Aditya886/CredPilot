@@ -90,7 +90,7 @@ export const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavi
       />
 
       {/* Screen Body */}
-      <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 max-w-4xl mx-auto w-full">
+      <main className="flex-1 pt-24 pb-16 px-4 sm:px-8 lg:px-12 max-w-5xl mx-auto w-full">
         {/* Breadcrumb Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pt-2">
           <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">

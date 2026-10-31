@@ -38,7 +38,7 @@ export const TermsScreen: React.FC<TermsScreenProps> = ({ onNavigate }) => {
     { id: 'acceptance', title: '1. Acceptance of Terms & Eligibility' },
     { id: 'nature-of-service', title: '2. Nature of CredPilot (Not a Bank/NBFC)' },
     { id: 'p2p-disclaimer', title: '3. Peer Lending & Usury Laws Disclaimer' },
-    { id: 'account-security', title: '4. Passcodes, Enclaves & Biometrics' },
+    { id: 'account-security', title: '4. Passcodes & Device Security' },
     { id: 'acceptable-use', title: '5. Acceptable Use & Prohibited Conduct' },
     { id: 'calculations', title: '6. Mathematical Formulae & Amortization' },
     { id: 'intellectual-prop', title: '7. Intellectual Property & Licenses' },
@@ -61,7 +61,7 @@ export const TermsScreen: React.FC<TermsScreenProps> = ({ onNavigate }) => {
       />
 
       {/* Screen Body */}
-      <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+      <main className="flex-1 pt-24 pb-16 px-4 sm:px-8 lg:px-12 max-w-[1600px] mx-auto w-full">
         {/* Breadcrumb Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pt-2">
           <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
@@ -246,11 +246,11 @@ export const TermsScreen: React.FC<TermsScreenProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#CCFF00] border border-black" />
                 <h2 className="text-2xl font-black text-[#121316] tracking-tight">
-                  4. Passcodes, Device Enclaves & Biometrics
+                  4. Passcodes & Device Security
                 </h2>
               </div>
               <p>
-                You are entirely responsible for maintaining the physical and digital security of the device where CredPilot is installed. We strongly urge all users to activate <strong>Biometric Vault Auto-Lock (FaceID / Fingerprint)</strong> within the application settings.
+                You are entirely responsible for maintaining the physical and digital security of the device where CredPilot is installed. We strongly urge all users to activate <strong>Encrypted Vault Auto-Lock & Device Passcodes</strong> within the application settings.
               </p>
               <p>
                 CredPilot cannot be held liable for unauthorized access resulting from compromised device passcodes, jailbroken or rooted operating systems, or sharing device access with third parties.

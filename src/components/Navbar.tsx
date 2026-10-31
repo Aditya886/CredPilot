@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Menu, X, Shield, FileText, UserX } from 'lucide-react';
 import { AppRoute } from '../types';
+import { CredPilotLogo } from './CredPilotLogo';
 
 interface NavbarProps {
   currentRoute: AppRoute;
@@ -18,21 +19,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, scroll
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 sm:px-6 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 sm:px-8 lg:px-12 ${
         scrolled || currentRoute !== 'home'
           ? 'bg-[#F4F5F7]/95 backdrop-blur-md border-b border-neutral-300/80 py-3 shadow-sm'
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
+      <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between">
         {/* Logo */}
         <div
           onClick={() => handleLinkClick('home')}
           className="flex items-center gap-2.5 cursor-pointer group"
         >
-          <div className="w-8 h-8 rounded-xl bg-[#121316] flex items-center justify-center text-[#CCFF00] font-black text-base shadow-sm group-hover:scale-105 transition-transform">
-            CP
-          </div>
+          <CredPilotLogo className="w-8 h-8 rounded-xl shadow-sm group-hover:scale-105 transition-transform" />
           <span className="text-xl font-black tracking-tight text-[#121316] font-sans">
             CredPilot<span className="text-[#CCFF00] font-black">.</span>
           </span>

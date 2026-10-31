@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
 import { AppRoute } from '../types';
+import { CredPilotLogo } from './CredPilotLogo';
 
 interface FooterProps {
   onNavigate: (route: AppRoute, anchor?: string) => void;
@@ -21,16 +22,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemo }) => {
   };
 
   return (
-    <footer className="border-t border-neutral-200 bg-white pt-16 pb-12 px-4 sm:px-6 relative z-10">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+    <footer className="border-t border-neutral-200 bg-white pt-16 pb-12 px-4 sm:px-8 lg:px-12 relative z-10">
+      <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
         <div className="md:col-span-5 space-y-4">
           <div
             onClick={() => onNavigate('home')}
-            className="flex items-center gap-2.5 cursor-pointer"
+            className="flex items-center gap-2.5 cursor-pointer group"
           >
-            <div className="w-8 h-8 rounded-xl bg-[#121316] flex items-center justify-center text-[#CCFF00] font-black text-sm">
-              CP
-            </div>
+            <CredPilotLogo className="w-8 h-8 rounded-xl shadow-sm group-hover:scale-105 transition-transform" />
             <span className="text-xl font-black tracking-tight text-[#121316] font-sans">
               CredPilot<span className="text-[#CCFF00]">.</span>
             </span>
@@ -39,15 +38,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemo }) => {
             The modern personal finance, peer-to-peer lending CRM, and multi-payer group expense splitting platform. Built for sovereign financial discipline and encrypted on-device privacy.
           </p>
           <div className="pt-2 flex flex-wrap gap-2">
-            <a
-              href="https://lovable.dev/projects/4331d2df-9606-4363-a1d7-0783b22046a9?utm_source=lovable-badge&utm_campaign=badge-wording-disabled"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F5F7] border border-neutral-300 text-xs font-semibold text-neutral-700 hover:border-black transition-all"
-            >
-              <span>Built with Lovable UI aesthetic</span>
-              <ExternalLink className="w-3.5 h-3.5 text-black" />
-            </a>
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Zero Knowledge Compliant</span>
@@ -158,7 +148,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemo }) => {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto pt-8 border-t border-neutral-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-neutral-500 gap-4">
+      <div className="w-full max-w-[1600px] mx-auto pt-8 border-t border-neutral-200 flex flex-col sm:flex-row justify-between items-center text-[11px] text-neutral-500 gap-4">
         <div>
           © 2026 CredPilot Technologies Inc. All rights reserved.
         </div>

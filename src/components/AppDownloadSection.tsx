@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Apple, CheckCircle2, Download, Play, QrCode, ShieldCheck, Star } from 'lucide-react';
+import { CredPilotLogo } from './CredPilotLogo';
 
 interface AppDownloadSectionProps {
   onOpenModal: () => void;
@@ -20,7 +21,7 @@ export const AppDownloadSection: React.FC<AppDownloadSectionProps> = ({ onOpenMo
 
   return (
     <section id="download" className="py-20 sm:py-28 relative z-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="rounded-[40px] bg-[#121316] text-white p-8 sm:p-14 md:p-16 relative overflow-hidden shadow-2xl reveal-on-scroll">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#CCFF00]/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -36,7 +37,7 @@ export const AppDownloadSection: React.FC<AppDownloadSectionProps> = ({ onOpenMo
               </h2>
 
               <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-xl">
-                Track personal loans, split group bills with QR codes, and monitor daily liquidity wherever you go with our zero-knowledge biometric mobile app.
+                Track personal loans, split group bills with QR codes, and monitor daily liquidity wherever you go with our zero-knowledge encrypted mobile app.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
@@ -100,9 +101,7 @@ export const AppDownloadSection: React.FC<AppDownloadSectionProps> = ({ onOpenMo
 
             <div className="lg:col-span-5 flex justify-center">
               <div className="bg-white text-[#121316] rounded-3xl p-6 sm:p-8 text-center shadow-2xl max-w-xs w-full border border-neutral-200">
-                <div className="w-10 h-10 rounded-2xl bg-[#121316] text-[#CCFF00] font-black text-lg flex items-center justify-center mx-auto mb-3">
-                  CP
-                </div>
+                <CredPilotLogo className="w-12 h-12 rounded-2xl mx-auto mb-3 shadow-md" />
 
                 <div className="text-base font-black text-[#121316]">Scan with your phone</div>
                 <div className="text-xs text-neutral-500 mt-0.5 mb-4">Point your camera to download CredPilot immediately</div>
@@ -111,9 +110,7 @@ export const AppDownloadSection: React.FC<AppDownloadSectionProps> = ({ onOpenMo
                   <div className="w-44 h-44 bg-white p-2 rounded-xl border border-neutral-300 flex flex-col items-center justify-center relative">
                     <QrCode className="w-36 h-36 text-[#121316]" />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-8 h-8 rounded-lg bg-[#CCFF00] border-2 border-black flex items-center justify-center font-black text-xs text-black shadow-sm">
-                        CP
-                      </div>
+                      <CredPilotLogo className="w-9 h-9 rounded-xl border-2 border-white shadow-md" />
                     </div>
                   </div>
                 </div>
