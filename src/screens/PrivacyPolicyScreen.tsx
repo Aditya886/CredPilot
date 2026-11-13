@@ -18,6 +18,7 @@ import {
 import { AppRoute } from '../types';
 import { LegalNavbar } from '../components/LegalNavbar';
 import { LegalFooter } from '../components/LegalFooter';
+import { scrollToTarget } from '../hooks/useSmoothScroll';
 
 interface PrivacyPolicyScreenProps {
   onNavigate: (route: AppRoute, anchor?: string) => void;
@@ -28,12 +29,7 @@ export const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ onNavi
 
   const scrollToSection = (id: string) => {
     setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -90;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    scrollToTarget(id, { offset: -90, duration: 0.8 });
   };
 
   const sections = [

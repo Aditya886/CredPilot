@@ -1,92 +1,156 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export const CustomCursor: React.FC = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [trailer, setTrailer] = useState({ x: -100, y: -100 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [isClicking, setIsClicking] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const dotRef = useRef<HTMLDivElement | null>(null);
+  const trailerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+    // Only run on non-touch devices
+    if (window.matchMedia('(pointer: coarse)').matches) return;
 
-      const target = e.target as HTMLElement | null;
-      if (target) {
-        const isInteractive = !!target.closest(
-          'button, a, input, select, textarea, [role="button"], label, .cursor-pointer, [data-interactive="true"]'
-        );
-        setIsHovered(isInteractive);
+    let mouseX = -100;
+    let mouseY = -100;
+    let trailerX = -100;
+    let trailerY = -100;
+    let isVisible = false;
+    let isHovered = false;
+    let isClicking = false;
+    let animId: number;
+
+    const updateTrailerStyles = () => {
+      if (!trailerRef.current) return;
+      const scale = isClicking ? 2.2 : isHovered ? 1.85 : 1;
+      trailerRef.current.style.transform = `translate3d(${trailerX}px, ${trailerY}px, 0) translate(-50%, -50%) scale(${scale})`;
+      if (isClicking) {
+        trailerRef.current.style.boxShadow =
+          '0 0 28px #CCFF00, 0 0 50px rgba(204, 255, 0, 0.6)';
+      } else if (isHovered) {
+        trailerRef.current.style.boxShadow =
+          '0 0 22px #CCFF00, inset 0 0 10px rgba(204, 255, 0, 0.4)';
+      } else {
+        trailerRef.current.style.boxShadow = '0 0 14px rgba(204, 255, 0, 0.7)';
       }
     };
 
-    const handleMouseDown = () => setIsClicking(true);
-    const handleMouseUp = () => setIsClicking(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const updateDotStyles = () => {
+      if (!dotRef.current) return;
+      const scale = isClicking ? 0.6 : isHovered ? 1.2 : 1;
+      dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${scale})`;
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      if (!isVisible) {
+        isVisible = true;
+        if (dotRef.current) dotRef.current.style.opacity = '1';
+        if (trailerRef.current) trailerRef.current.style.opacity = '1';
+      }
+
+      updateDotStyles();
+
+      // Check hover state on interactive targets
+      const target = e.target as HTMLElement | null;
+      const interactive = !!(
+        target &&
+        target.closest &&
+        target.closest(
+          'button, a, input, select, textarea, [role="button"], label, .cursor-pointer, [data-interactive="true"]'
+        )
+      );
+
+      if (interactive !== isHovered) {
+        isHovered = interactive;
+        updateDotStyles();
+        updateTrailerStyles();
+      }
+    };
+
+    const handleMouseDown = () => {
+      isClicking = true;
+      updateDotStyles();
+      updateTrailerStyles();
+    };
+
+    const handleMouseUp = () => {
+      isClicking = false;
+      updateDotStyles();
+      updateTrailerStyles();
+    };
+
+    const handleMouseLeave = () => {
+      isVisible = false;
+      if (dotRef.current) dotRef.current.style.opacity = '0';
+      if (trailerRef.current) trailerRef.current.style.opacity = '0';
+    };
+
+    const handleMouseEnter = () => {
+      isVisible = true;
+      if (dotRef.current) dotRef.current.style.opacity = '1';
+      if (trailerRef.current) trailerRef.current.style.opacity = '1';
+    };
+
+    // Smooth physics lerp on RAF outside React render cycle
+    const follow = () => {
+      trailerX += (mouseX - trailerX) * 0.22;
+      trailerY += (mouseY - trailerY) * 0.22;
+
+      if (trailerRef.current && isVisible) {
+        const scale = isClicking ? 2.2 : isHovered ? 1.85 : 1;
+        trailerRef.current.style.transform = `translate3d(${trailerX}px, ${trailerY}px, 0) translate(-50%, -50%) scale(${scale})`;
+      }
+
+      animId = requestAnimationFrame(follow);
+    };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    document.addEventListener('mouseenter', handleMouseEnter, { passive: true });
+
+    animId = requestAnimationFrame(follow);
 
     return () => {
+      cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, [isVisible]);
-
-  useEffect(() => {
-    let animId: number;
-    const follow = () => {
-      setTrailer((prev) => ({
-        x: prev.x + (position.x - prev.x) * 0.22,
-        y: prev.y + (position.y - prev.y) * 0.22,
-      }));
-      animId = requestAnimationFrame(follow);
-    };
-    animId = requestAnimationFrame(follow);
-    return () => cancelAnimationFrame(animId);
-  }, [position]);
+  }, []);
 
   return (
     <>
-      {/* Outer Glow Trailer Ring - Placed on the highest z-index so it never hides behind modals or headers */}
+      {/* Outer Glow Trailer Ring - GPU accelerated translate3d, no backdrop blur thrashing */}
       <div
-        className="fixed pointer-events-none rounded-full transition-transform duration-150 ease-out border-2 border-[#CCFF00] bg-[#CCFF00]/10 backdrop-blur-[2px] hidden md:block"
+        ref={trailerRef}
+        className="fixed top-0 left-0 pointer-events-none rounded-full border-2 border-[#CCFF00] bg-[#CCFF00]/15 hidden md:block will-change-transform"
         style={{
-          left: `${trailer.x}px`,
-          top: `${trailer.y}px`,
-          transform: `translate(-50%, -50%) scale(${isClicking ? 2.2 : isHovered ? 1.85 : 1})`,
           width: '32px',
           height: '32px',
           zIndex: 999999,
-          opacity: isVisible ? 1 : 0,
-          boxShadow: isClicking
-            ? '0 0 28px #CCFF00, 0 0 50px rgba(204, 255, 0, 0.6)'
-            : isHovered
-            ? '0 0 22px #CCFF00, inset 0 0 10px rgba(204, 255, 0, 0.4)'
-            : '0 0 14px rgba(204, 255, 0, 0.7)',
+          opacity: 0,
+          transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1)',
+          boxShadow: '0 0 14px rgba(204, 255, 0, 0.7)',
+          transition: 'opacity 0.2s ease-out',
         }}
       />
       {/* Inner Dot */}
       <div
-        className="fixed pointer-events-none rounded-full transition-all duration-75 hidden md:block"
+        ref={dotRef}
+        className="fixed top-0 left-0 pointer-events-none rounded-full hidden md:block will-change-transform"
         style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          transform: `translate(-50%, -50%) scale(${isClicking ? 0.6 : isHovered ? 1.2 : 1})`,
           width: '6px',
           height: '6px',
           backgroundColor: '#CCFF00',
           boxShadow: '0 0 8px #CCFF00',
           zIndex: 999999,
-          opacity: isVisible ? 1 : 0,
+          opacity: 0,
+          transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1)',
+          transition: 'opacity 0.15s ease-out',
         }}
       />
     </>
