@@ -1,189 +1,97 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { useScrollAnimation } from './hooks/useScrollAnimation';
-import {
-  useSmoothScroll,
-  scrollToTarget,
-  scrollToTop,
-  resetScrollForRoute,
-  getLenis,
-} from './hooks/useSmoothScroll';
-import { CustomCursor } from './components/CustomCursor';
-import { DemoModal } from './components/DemoModal';
-import { Navbar } from './components/Navbar';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import 'lenis/dist/lenis.css';
 import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import { useScrollAnimation } from './hooks/useScrollAnimation';
+import { scrollToPosition, scrollToTarget, useSmoothScroll } from './hooks/useSmoothScroll';
+import { DeleteAccountScreen } from './screens/DeleteAccountScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { PrivacyPolicyScreen } from './screens/PrivacyPolicyScreen';
 import { TermsScreen } from './screens/TermsScreen';
-import { DeleteAccountScreen } from './screens/DeleteAccountScreen';
 import { AppRoute } from './types';
-import 'lenis/dist/lenis.css';
 
-function parseRouteFromHash(hash: string): AppRoute {
-  const cleanHash = hash.replace(/^#\/?/, '').toLowerCase();
-  if (cleanHash === 'privacy' || cleanHash === 'privacy-policy') {
-    return 'privacy';
-  }
-  if (
-    cleanHash === 'terms' ||
-    cleanHash === 'terms-and-conditions' ||
-    cleanHash === 'terms-of-service'
-  ) {
-    return 'terms';
-  }
-  if (
-    cleanHash === 'delete-account' ||
-    cleanHash === 'delete' ||
-    cleanHash === 'account-deletion'
-  ) {
-    return 'delete-account';
-  }
-  return 'home';
+const ROUTE_ALIASES: Record<string, AppRoute> = {
+  privacy: 'privacy',
+  'privacy-policy': 'privacy',
+  terms: 'terms',
+  'terms-and-conditions': 'terms',
+  'terms-of-service': 'terms',
+  'delete-account': 'delete-account',
+  delete: 'delete-account',
+  'account-deletion': 'delete-account',
+};
+
+const TITLES: Record<AppRoute, string> = {
+  home: 'CredPilot — Debts, Loans, EMIs, Trips & Tuition in One App',
+  privacy: 'Privacy Policy — CredPilot',
+  terms: 'Terms & Conditions — CredPilot',
+  'delete-account': 'Delete Account — CredPilot',
+};
+
+interface Location {
+  route: AppRoute;
+  anchor?: string;
+}
+
+function readLocation(): Location {
+  const key = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  const route = ROUTE_ALIASES[key];
+  return route ? { route } : { route: 'home', anchor: key || undefined };
 }
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
-    parseRouteFromHash(window.location.hash)
-  );
-  const [demoOpen, setDemoOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [location, setLocation] = useState<Location>(readLocation);
+  const { route } = location;
 
-  // Initialize Butter-Smooth Momentum Scrolling
   useSmoothScroll();
+  useScrollAnimation(route);
 
-  // Scroll animation observer scoped to route changes so elements always reveal cleanly
-  useScrollAnimation(currentRoute);
-
-  // Optimized passive scroll listener for navbar glass styling
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const isScrolled = window.scrollY > 30;
-          setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    // popstate covers Back/Forward and manual hash edits
+    const handlePopState = () => setLocation(readLocation());
+    window.history.scrollRestoration = 'manual';
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Pause smooth scroll engine when modal is active to lock background cleanly
   useEffect(() => {
-    const lenis = getLenis();
-    if (demoOpen) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
+    document.title = TITLES[route];
+  }, [route]);
+
+  // On a page change, land in the right place before the browser paints
+  useLayoutEffect(() => {
+    if (!location.anchor || !scrollToTarget(location.anchor, false)) {
+      scrollToPosition(0, false);
     }
-  }, [demoOpen]);
+  }, [location]);
 
-  // Robust anchor scroll with retries to wait for target DOM node mount
-  const scrollToAnchor = useCallback((anchor: string, retryCount = 6) => {
-    const success = scrollToTarget(anchor, { offset: -90, duration: 1.0 });
-    if (!success && retryCount > 0) {
-      setTimeout(() => {
-        scrollToAnchor(anchor, retryCount - 1);
-      }, 50);
-    }
-  }, []);
+  const handleNavigate = useCallback(
+    (nextRoute: AppRoute, anchor?: string) => {
+      const hash = nextRoute === 'home' ? (anchor ? `#${anchor}` : '#/') : `#/${nextRoute}`;
+      // pushState avoids the browser's own instant jump, which would fight the smooth scroll
+      if (window.location.hash !== hash) window.history.pushState(null, '', hash);
 
-  // Listen to browser hash changes (Back/Forward buttons & external link jumps)
-  useEffect(() => {
-    const handleHashChange = () => {
-      const route = parseRouteFromHash(window.location.hash);
-      setCurrentRoute(route);
-
-      if (route === 'home') {
-        const rawAnchor = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-        if (rawAnchor && rawAnchor !== 'home' && rawAnchor !== '/') {
-          setTimeout(() => scrollToAnchor(rawAnchor), 60);
-          return;
-        }
+      if (nextRoute === route) {
+        if (!anchor || !scrollToTarget(anchor)) scrollToPosition(0, true);
+        return;
       }
-      resetScrollForRoute();
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [scrollToAnchor]);
-
-  const handleNavigate = (route: AppRoute, anchor?: string) => {
-    if (route === 'home') {
-      if (currentRoute !== 'home') {
-        setCurrentRoute('home');
-        if (anchor) {
-          window.location.hash = `#${anchor}`;
-          setTimeout(() => scrollToAnchor(anchor), 60);
-        } else {
-          window.location.hash = '#/';
-          resetScrollForRoute();
-        }
-      } else {
-        // Already on home screen
-        if (anchor) {
-          window.location.hash = `#${anchor}`;
-          scrollToAnchor(anchor);
-        } else {
-          window.location.hash = '#/';
-          scrollToTop(true);
-        }
-      }
-    } else {
-      setCurrentRoute(route);
-      window.location.hash = `#/${route}`;
-      resetScrollForRoute();
-    }
-  };
+      setLocation({ route: nextRoute, anchor });
+    },
+    [route]
+  );
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#121316] font-sans selection:bg-[#CCFF00] selection:text-black overflow-x-hidden relative">
-      <DemoModal
-        isOpen={demoOpen}
-        onClose={() => setDemoOpen(false)}
-        onNavigateDownload={() => handleNavigate('home', 'download')}
-      />
-
-      {/* When on Home: Render Main Landing Layout with Hero, Features, Calculator, and Main Footer */}
-      {currentRoute === 'home' && (
-        <div className="flex flex-col min-h-screen justify-between">
-          <Navbar
-            currentRoute={currentRoute}
-            onNavigate={handleNavigate}
-            scrolled={scrolled}
-          />
-
-          <div className="flex-1">
-            <HomeScreen
-              onOpenModal={() => setDemoOpen(true)}
-              onNavigate={handleNavigate}
-            />
-          </div>
-
-          <Footer
-            onNavigate={handleNavigate}
-            onOpenDemo={() => setDemoOpen(true)}
-          />
-        </div>
+    <div className="min-h-screen bg-[#F4F5F7] text-[#121316] font-sans overflow-x-clip relative">
+      {route === 'home' && (
+        <>
+          <Navbar onNavigate={handleNavigate} />
+          <HomeScreen onNavigate={handleNavigate} />
+          <Footer onNavigate={handleNavigate} />
+        </>
       )}
-
-      {/* COMPLETE STANDALONE SCREENS (Each screen has its own dedicated header & footer) */}
-      {currentRoute === 'privacy' && (
-        <PrivacyPolicyScreen onNavigate={handleNavigate} />
-      )}
-
-      {currentRoute === 'terms' && (
-        <TermsScreen onNavigate={handleNavigate} />
-      )}
-
-      {currentRoute === 'delete-account' && (
-        <DeleteAccountScreen onNavigate={handleNavigate} />
-      )}
-
-      {/* Custom Cursor rendered at the root top layer so modals and headers never occlude it */}
-      <CustomCursor />
+      {route === 'privacy' && <PrivacyPolicyScreen onNavigate={handleNavigate} />}
+      {route === 'terms' && <TermsScreen onNavigate={handleNavigate} />}
+      {route === 'delete-account' && <DeleteAccountScreen onNavigate={handleNavigate} />}
     </div>
   );
 }

@@ -1,197 +1,104 @@
-import React, { useState } from 'react';
-import { ArrowRight, Menu, X, Shield, FileText, UserX } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import { PLAY_STORE_URL } from '../config';
 import { AppRoute } from '../types';
 import { CredPilotLogo } from './CredPilotLogo';
 
 interface NavbarProps {
-  currentRoute: AppRoute;
   onNavigate: (route: AppRoute, anchor?: string) => void;
-  scrolled: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, scrolled }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const LINKS: { label: string; route: AppRoute; anchor?: string }[] = [
+  { label: 'Home', route: 'home' },
+  { label: 'Features', route: 'home', anchor: 'features' },
+  { label: 'App Screens', route: 'home', anchor: 'screens' },
+  { label: 'Calculator', route: 'home', anchor: 'lending' },
+  { label: 'Pricing', route: 'home', anchor: 'pricing' },
+  { label: 'Privacy', route: 'privacy' },
+  { label: 'Terms', route: 'terms' },
+  { label: 'Delete Account', route: 'delete-account' },
+];
 
-  const handleLinkClick = (route: AppRoute, anchor?: string) => {
-    setMobileMenuOpen(false);
+export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 30);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const go = (route: AppRoute, anchor?: string) => {
+    setMenuOpen(false);
     onNavigate(route, anchor);
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 sm:px-8 lg:px-12 ${
-        scrolled || currentRoute !== 'home'
-          ? 'bg-[#F4F5F7]/95 backdrop-blur-md border-b border-neutral-300/80 py-3 shadow-sm'
-          : 'bg-transparent py-5'
+      className={`fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 lg:px-12 py-4 border-b transition-colors duration-200 ${
+        scrolled || menuOpen ? 'bg-[#F4F5F7] border-neutral-300' : 'bg-transparent border-transparent'
       }`}
     >
-      <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between">
-        {/* Logo */}
-        <div
-          onClick={() => handleLinkClick('home')}
-          className="flex items-center gap-2.5 cursor-pointer group"
-        >
-          <CredPilotLogo className="w-8 h-8 rounded-xl shadow-sm group-hover:scale-105 transition-transform" />
-          <span className="text-xl font-black tracking-tight text-[#121316] font-sans">
-            CredPilot<span className="text-[#CCFF00] font-black">.</span>
-          </span>
-        </div>
+      <div className="w-full max-w-[1400px] mx-auto flex items-center justify-between">
+        <button onClick={() => go('home')} className="flex items-center gap-2.5">
+          <CredPilotLogo className="w-8 h-8 rounded-xl" />
+          <span className="text-xl font-black tracking-tight">CredPilot</span>
+        </button>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-neutral-600">
-          <button
-            onClick={() => handleLinkClick('home')}
-            className={`transition-colors cursor-pointer ${
-              currentRoute === 'home' ? 'text-black font-black' : 'hover:text-black'
-            }`}
-          >
-            Home
-          </button>
-          <button
-            onClick={() => handleLinkClick('home', 'features')}
-            className="hover:text-black transition-colors cursor-pointer"
-          >
-            Features
-          </button>
-          <button
-            onClick={() => handleLinkClick('home', 'screens')}
-            className="hover:text-black transition-colors cursor-pointer"
-          >
-            App Screens
-          </button>
-          <button
-            onClick={() => handleLinkClick('home', 'lending')}
-            className="hover:text-black transition-colors cursor-pointer"
-          >
-            Lending CRM
-          </button>
-          <button
-            onClick={() => handleLinkClick('privacy')}
-            className={`transition-colors cursor-pointer flex items-center gap-1 ${
-              currentRoute === 'privacy'
-                ? 'text-black font-black bg-neutral-200/80 px-2.5 py-1 rounded-full'
-                : 'hover:text-black'
-            }`}
-          >
-            <Shield className="w-3.5 h-3.5" /> Privacy
-          </button>
-          <button
-            onClick={() => handleLinkClick('terms')}
-            className={`transition-colors cursor-pointer flex items-center gap-1 ${
-              currentRoute === 'terms'
-                ? 'text-black font-black bg-neutral-200/80 px-2.5 py-1 rounded-full'
-                : 'hover:text-black'
-            }`}
-          >
-            <FileText className="w-3.5 h-3.5" /> Terms
-          </button>
-          <button
-            onClick={() => handleLinkClick('delete-account')}
-            className={`transition-colors cursor-pointer flex items-center gap-1 ${
-              currentRoute === 'delete-account'
-                ? 'text-rose-600 font-black bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200'
-                : 'hover:text-rose-600'
-            }`}
-          >
-            <UserX className="w-3.5 h-3.5" /> Delete Account
-          </button>
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-neutral-600">
+          {LINKS.slice(1).map((link) => (
+            <button
+              key={link.label}
+              onClick={() => go(link.route, link.anchor)}
+              className="hover:text-black transition-colors"
+            >
+              {link.label}
+            </button>
+          ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden sm:flex items-center gap-3">
-          <button
-            onClick={() => handleLinkClick('home', 'download')}
-            className="px-5 py-2.5 rounded-full bg-[#121316] hover:bg-black text-[#CCFF00] font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-md hover:scale-105 active:scale-95 flex items-center gap-1.5 cursor-pointer"
+        <div className="flex items-center gap-2">
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#121316] hover:bg-black text-[#CCFF00] font-bold text-sm transition-colors"
           >
-            Get App <ArrowRight className="w-3.5 h-3.5 text-[#CCFF00]" />
-          </button>
-        </div>
-
-        {/* Mobile Hamburger Button */}
-        <div className="flex items-center gap-2 lg:hidden">
+            Get the app <ArrowRight className="w-4 h-4" />
+          </a>
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            className="w-10 h-10 rounded-xl bg-white border border-neutral-300 flex items-center justify-center text-neutral-800 shadow-sm cursor-pointer"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            className="lg:hidden w-11 h-11 rounded-xl bg-white border border-neutral-300 flex items-center justify-center"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden mt-3 p-5 rounded-3xl bg-white border border-neutral-300 shadow-2xl animate-fadeIn space-y-4">
-          <div className="flex flex-col space-y-2 text-sm font-bold">
+      {menuOpen && (
+        <nav className="lg:hidden mt-3 p-3 rounded-3xl bg-white border border-neutral-300 shadow-xl flex flex-col text-base font-semibold max-h-[calc(100dvh-6rem)] overflow-y-auto">
+          {LINKS.map((link) => (
             <button
-              onClick={() => handleLinkClick('home')}
-              className={`p-2.5 rounded-xl text-left transition-colors flex items-center justify-between ${
-                currentRoute === 'home' ? 'bg-[#121316] text-[#CCFF00]' : 'hover:bg-neutral-100 text-neutral-800'
-              }`}
+              key={link.label}
+              onClick={() => go(link.route, link.anchor)}
+              className="px-3 py-3 rounded-xl text-left hover:bg-neutral-100"
             >
-              <span>Home Overview</span>
+              {link.label}
             </button>
-            <button
-              onClick={() => handleLinkClick('home', 'features')}
-              className="p-2.5 rounded-xl text-left hover:bg-neutral-100 text-neutral-800"
-            >
-              Intelligent Features
-            </button>
-            <button
-              onClick={() => handleLinkClick('home', 'screens')}
-              className="p-2.5 rounded-xl text-left hover:bg-neutral-100 text-neutral-800"
-            >
-              App Screens & Flow
-            </button>
-            <button
-              onClick={() => handleLinkClick('home', 'lending')}
-              className="p-2.5 rounded-xl text-left hover:bg-neutral-100 text-neutral-800"
-            >
-              Smart Lending Engine
-            </button>
-            
-            <div className="pt-2 border-t border-neutral-200">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block px-2 mb-1">
-                Legal & Compliance
-              </span>
-              <button
-                onClick={() => handleLinkClick('privacy')}
-                className={`w-full p-2.5 rounded-xl text-left transition-colors flex items-center gap-2 ${
-                  currentRoute === 'privacy' ? 'bg-[#121316] text-[#CCFF00]' : 'hover:bg-neutral-100 text-neutral-800'
-                }`}
-              >
-                <Shield className="w-4 h-4" /> Privacy Policy
-              </button>
-              <button
-                onClick={() => handleLinkClick('terms')}
-                className={`w-full p-2.5 rounded-xl text-left transition-colors flex items-center gap-2 ${
-                  currentRoute === 'terms' ? 'bg-[#121316] text-[#CCFF00]' : 'hover:bg-neutral-100 text-neutral-800'
-                }`}
-              >
-                <FileText className="w-4 h-4" /> Terms & Conditions
-              </button>
-              <button
-                onClick={() => handleLinkClick('delete-account')}
-                className={`w-full p-2.5 rounded-xl text-left transition-colors flex items-center gap-2 ${
-                  currentRoute === 'delete-account'
-                    ? 'bg-rose-600 text-white'
-                    : 'hover:bg-rose-50 text-rose-600'
-                }`}
-              >
-                <UserX className="w-4 h-4" /> Delete Account Request
-              </button>
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-neutral-200">
-            <button
-              onClick={() => handleLinkClick('home', 'download')}
-              className="w-full py-3 rounded-2xl bg-[#CCFF00] text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md cursor-pointer"
-            >
-              Download Mobile App <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+          ))}
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 py-3 rounded-2xl bg-[#CCFF00] text-black font-extrabold text-center"
+          >
+            Get it on Google Play
+          </a>
+        </nav>
       )}
     </header>
   );
